@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rejalar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-100 min-h-screen p-6">
+    <h1 class="text-3xl font-bold text-center mb-10">Rejalar royxati</h1>
+    <a href="/add">reja qoshish</a>
+    <div class="max-w-5xl mx-auto space-y-5">
+      {% for r in reja %}
+      <div
+        class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-6"
+      >
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-5">
+            <div>
+              <h2 class="text-xl font-semibold text-gray-800">
+                {{ r.sarlavha }}
+              </h2>
+              <p class="text-sm text-gray-500">{{r.batafsil}}</p>
+            </div>
+          </div>
+
+          <div class="flex gap-10 text-sm text-gray-600">
+            <p><span class="font-medium">sana:</span> {{ r.sana }}</p>
+            <p><span class="font-medium">student:</span> {{ r.student }}</p>
+          </div>
+
+          <div>
+            <a href="/delete/{{r.id}}" class="text-[red]">deleted</a>
+            <span
+              class="px-4 py-1.5 text-sm rounded-full bg-green-100 text-green-700 font-medium"
+            >
+              {% if r.bajarildi %} Active {% else %} Disactiv {% endif %}
+            </span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </body>
+</html>
