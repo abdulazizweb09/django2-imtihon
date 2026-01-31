@@ -1,11 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>{{ talaba.name }} - Talaba Tafsilotlari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-6">
+
+<div class="bg-white rounded-2xl shadow-lg w-full max-w-lg p-8">
+    <h1 class="text-3xl font-bold mb-6 text-center">👤 {{ talaba.name }}</h1>
+
+    <div class="space-y-4 text-gray-700">
+        <p><span class="font-semibold">Ism:</span> {{ talaba.name }}</p>
+        <p><span class="font-semibold">Yosh:</span> {{ talaba.age }}</p>
+        <p><span class="font-semibold">Kurs:</span> {{ talaba.kurs }}</p>
+    </div>
+
+    <div class="mt-6 flex justify-between">
+        <a href="/studentlar" 
+           class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+            🔙 Orqaga
+        </a>
+    </div>
+</div>
+
 </body>
 </html>
